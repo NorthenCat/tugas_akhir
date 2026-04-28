@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model KKU {
+  id                 String            @id @default(cuid())
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  namaKepalaKeluarga String?
+  noKK               String?
+  kkDisahkanTanggal  String?
+  alamat             String?
+  rt                 String?
+  rw                 String?
+  kodePos            String?
+  desaKelurahan      String?
+  kecamatan          String?
+  kabupatenKota      String?
+  provinsi           String?
+  waktuInput         Int?
+  waktuUpload        Int?
+  waktuOCR           Int?
+  waktuAI            Int?
+  waktuTotalAI       Int?
+  modelAI            String?
+  aiResult           String?
+  ocrText            String?
+  cerOCR             Float?
+  werOCR             Float?
+  cerAI              Float?
+  werAI              Float?
+  isValidKK          Boolean           @default(false)
+  anggotaKeluarga    AnggotaKeluarga[]
+}
+
+model AnggotaKeluarga {
+  id                          String  @id @default(cuid())
+  kkId                        String
+  namaLengkap                 String?
+  nik                         String?
+  jenisKelamin                String?
+  tempatLahir                 String?
+  tanggalLahir                String?
+  agama                       String?
+  pendidikan                  String?
+  jenisPekerjaan              String?
+  golDarah                    String?
+  statusPerkawinan            String?
+  statusHubunganDalamKeluarga String?
+  kewarganegaraan             String?
+  noPaspor                    String?
+  noKITAP                     String?
+  ayah                        String?
+  ibu                         String?
+  kk                          KKU     @relation(fields: [kkId], references: [id])
+}
+
+model Settings {
+  id                 String   @id @default("default")
+  openaiApiKey       String?
+  ocrSpaceApiKey     String?
+  systemPrompt       String?
+  userPromptTemplate String?
+  defaultModel       String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
